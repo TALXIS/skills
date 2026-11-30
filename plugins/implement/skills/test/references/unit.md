@@ -100,6 +100,35 @@ covers both C# and JS suites in CI and locally. A script-only test project also 
 "No test is available in …dll" and still exits 0; a failing Jest test is what fails the
 run. The scaffolded csproj writes Windows-style backslash paths; they still worked on Linux (tools-devkit-templates#191).
 
+## CI workflow
+
+Unit tests need no environment, so run them on every pull request and make the job a required check.
+`.github/workflows/unit-tests.yml`, in this order: plugin tests, then the scripts bundle, then the script
+tests (keep only the parts the repository has; substitute the slots with their real folders):
+
+```yaml
+name: unit-tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: dotnet test <plugin test project> --nologo
+      - run: dotnet build <scripts project> --nologo
+      - run: dotnet test <script test project> --nologo
+```
+
 ## Summary
 
 Report the test projects and test files created, that each `dotnet test` passed

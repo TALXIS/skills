@@ -132,3 +132,7 @@ instruction wins (a publisher prefix already in use is never changed).
   and any other reference to the component (grep the repository for its id and name, e.g. an app's
   role map). The build also keeps reporting the old ids until the solution project's `obj/` and
   `bin/` are deleted.
+- Re-running a scaffold is not safe: `txc workspace component create` is not idempotent, and a post-action
+  can fail while the command still exits 0 (TALXIS/tools-devkit-templates#177, TALXIS/lab#68). In a script
+  that may run twice, record a completion marker after each step that succeeded instead of skipping on
+  "the csproj exists", and check each step's outcome (the file, the `dotnet sln list` entry) even on exit 0.

@@ -44,10 +44,36 @@ Scenarios speak business language so domain experts can read and challenge them:
   localization.
 - Never hard-sleep — wait for a specific element instead.
 
-For model-driven surfaces, phrase steps to match the frozen bindings (open app,
-open view, open record, fill field, press command, assert value). For code apps,
-write the steps you need as C# classes in `<ui test project>/StepDefinitions/` following
-the same rules.
+- Data in a shared environment drifts: read a value from the UI first and assert relative to it
+  (the count before and after), not against a fixed number.
+
+**Tags.** A scenario that needs a live environment carries `@live`. The template's own sample is tagged
+`@live @ignore`, so an offline `dotnet test` stays green; add `@ignore` only while a scenario cannot run yet.
+
+**Model-driven steps** must use the frozen phrases of `Support/Bindings/` word for word (`{string}` is a
+quoted value, `{word}` the attribute type, e.g. `text`); an unmatched step fails the run
+(`missingOrPendingStepsOutcome: Error`). Phrases as of `pp-test-ui` 1.26.1 (the files are the authority):
+
+- navigation: `I am logged in as {string}`, `I open the {string} app`, `I navigate to {string} > {string}`
+  (also `> {string} > {string}`), `I click on {string} in the sitemap`, `I switch to the {string} app`,
+  `I search for {string} in global search`
+- views: `I switch to the {string} view`, `I open the record at row {int}`, `I select the record at row {int}`,
+  `I search for {string} in the grid`, `I sort the grid by {string}`, `I should see the {string} view`,
+  `the grid should contain {int} records`, `the grid should contain a record with {string} equal to {string}`.
+  Rows are **0-based**: row 0 is the first record (the grid's `row-index` attribute).
+- forms: `I enter {string} into the {string} {word} attribute`, `I clear the {string} {word} attribute`,
+  `I select {string} in the {string} optionset attribute`, `I search for {string} in the {string} lookup
+  attribute`, `I select the first result in the {string} lookup`, `the {string} attribute should contain
+  {string}` / `should be empty` / `read-only` / `required` / `optional` / `visible` / `hidden`
+- tabs: `I open the {string} tab`, `I collapse the {string} section`, `I expand the {string} section`,
+  `the {string} tab should be visible` / `hidden`
+- command bar: `I click {string} on the command bar`, `I save the record`, `I save and close the record`,
+  `I delete the record`, `the record should be saved successfully`, `the form should not be dirty`
+
+**Code-app steps** are yours: write them as C# classes in `<ui test project>/StepDefinitions/` following
+the same rules. Read the app's base URL from `TXC_CODEAPP_URL`, defaulting to the Vite dev server
+(`http://localhost:5173`), and select elements by the `data-testid`s the app sets (`frontend` skill,
+code-apps reference).
 
 ## Step 4 — Configure
 
@@ -55,6 +81,10 @@ the same rules.
 options. Every setting can be overridden per run with a `TXC_`-prefixed operating-system
 environment variable (the keys are in the file; the `TXC_` variables are read in
 `Support/TestConfiguration.cs`).
+
+**No app yet.** When the repository has no model-driven app, `EnvironmentUrl` and `AppName` in
+`appsettings.json` and the sitemap path in a feature (`I navigate to "<Area>" > "<Subarea>"`) are
+placeholders. Leave them visibly marked, tell the user which values are missing, and don't invent them.
 
 `StorageStatePath` must be an **absolute** path — relative paths resolve from the
 test binary output directory (`bin/Debug/<tfm>/`) and are silently ignored by
@@ -87,6 +117,9 @@ finish.
 ```
 dotnet test "<ui test project>" --configuration Release
 ```
+
+The scaffold's `Tests/` folder holds offline tests (binding patterns, helpers) that run without an
+environment: with the live scenarios on `@ignore`, this run proves the project and its bindings resolve.
 
 Headless (CI, Codespaces): set `TXC_HEADLESS=true` in the environment.
 

@@ -75,6 +75,10 @@ The generated area has no `<Titles>` element (groups and subareas do), so its ti
 does not show: add `<Titles><Title LCID="1033" Title="<Area>" /></Titles>` to the
 `Area` in `AppModuleSiteMap.xml`.
 
+`<RootComponents>` in the solution's `Other/Solution.xml` is maintained by the templates (`pp-app-model` adds
+the app and its sitemap, `pp-entity` the table references) and by the build (a code app, script web resources).
+Do not add, remove or reorder entries by hand, even when the list looks incomplete or empty.
+
 ## Step 5 — Validate
 
 ```

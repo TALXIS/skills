@@ -46,7 +46,7 @@ recommendation, not a requirement.
 | Form, view, model-driven app, sitemap | `<ui solution>` (`Solutions.UI`) |
 | Security role, field-level security | `<security solution>` (`Solutions.Security`) |
 | Custom connector | `<connector solution>` (`Solutions.Connectors`) |
-| Unsure | `txc workspace explain` — inspect the workspace and follow the repo's own convention |
+| Unsure | read the existing solution projects (`dotnet sln list`, each one's `Other/Solution.xml`) and follow the repo's own convention |
 
 **Other splits.** If the repository already uses different solution names or layering,
 its convention wins; so does an explicit user choice (a single solution, a split by
