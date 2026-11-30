@@ -74,6 +74,32 @@ const result = await <Prefix>_<entity>sService.create(record);
 if (!result.success) throw new Error(result.error?.message ?? "The operation failed");
 ```
 
+## Write the app against the generated services
+
+- **Queries.** `getAll({ select, filter, orderBy, top })` takes OData pieces (`filter` is an OData
+  `$filter` string, `orderBy` e.g. `["<prefix>_name asc"]`); `get(id, { select })` reads one record. List
+  the columns the screen needs in `select`.
+- **Lookups.** Write one as `"<prefix>_<lookup>@odata.bind": "/<entity set name>(<id>)"` (the generated
+  `...Base` type has exactly that key); the record read back carries the id as `_<prefix>_<lookup>_value`.
+- **Choices.** The model exports a value-to-label map per choice column, named after the entity
+  set and the column (`<Prefix>_<entity>s<column>`, `{ 100000000: 'Label', ... }`): use it for labels and send the numeric key. The model types plain
+  columns (whole number, decimal, money, yes/no) as `string`; send numbers and booleans as such, not
+  as their text, or Dataverse rejects the request.
+- **Files and images.** The SDK leaves Image columns out of the model, so store pictures in a **File**
+  column. The generated service cannot upload or download: use the runtime client,
+  `getClient(dataSourcesInfo).uploadFileToRecord(...)` / `downloadFileFromRecord(...)`
+  (TALXIS/lab#62).
+- **Content Security Policy.** Inside Power Apps `img-src` allows `data:` but not `blob:` or external
+  hosts: show a downloaded file as a `data:` URL; external images go through a connector.
+- **Keep the router's `BASENAME` block** (`src/router.tsx`) when replacing the starter's pages: Power Apps
+  hosts the app under a sub-path and routing breaks without it.
+- **Add `data-testid`s** to every element a UI test drives (inputs, buttons, list rows). The tests select
+  by them, not by display text (`test` skill, ui reference).
+
+**After a schema change** (a new column the app needs), re-run `pp-app-code-data` for each affected table,
+check that the regenerated model in `src/generated/models` has the new column, and clean up what the re-run
+leaves behind (Step 3).
+
 ## Connector data sources (live, only when asked)
 
 Data from an external API comes through a custom connector (`backend` skill, custom-connectors reference). Unlike a

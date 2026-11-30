@@ -39,7 +39,8 @@ environment — see the `inner-loop` reference, step 5.
 ## Step 1 — Gather inputs (once)
 
 From the existing workspace (an existing solution project's csproj has
-`PublisherName` and `PublisherPrefix`; `txc workspace explain` if unsure): `<PublisherName>`, `<PublisherPrefix>`. For each table: logical name (lowercase, no prefix — the CLI adds
+`PublisherName` and `PublisherPrefix`; if unsure, an existing solution's `Other/Solution.xml` has
+`<Publisher><UniqueName>` and `<CustomizationPrefix>`): `<PublisherName>`, `<PublisherPrefix>`. For each table: logical name (lowercase, no prefix — the CLI adds
 it), plural logical name, display names. For each column: attribute type, required
 level, display name.
 

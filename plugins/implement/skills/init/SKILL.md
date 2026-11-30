@@ -42,8 +42,8 @@ screens (`test` skill). Record each agreed decision in
 ## Ask the CLI first
 
 ```
-txc workspace explain           # layout rules and the init sequence
-txc workspace project explain   # project types and how they compose
+txc workspace explain           # generic layout rules and the init sequence (fixed text, not this repo; Remove when tools-cli#204)
+txc workspace project explain   # project types and how they compose (same: Remove when tools-cli#204)
 txc docs list                   # guides (txc docs get <id>)
 ```
 
