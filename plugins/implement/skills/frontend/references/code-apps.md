@@ -35,7 +35,10 @@ solution project. During that solution project's build it runs `npm install` / `
 registers the app as a CanvasApp root component, and packs `dist/` into the solution.
 
 The template scaffolds a working starter: router, layout, a demo home page, providers.
-Replace the demo pages with the real screens once data sources exist.
+Replace the demo pages with the real screens once data sources exist. Lists, grids, forms and
+task plans come from `@talxis/base-controls` ([base-controls/levels/code-app.md](base-controls/levels/code-app.md)):
+a `DataProvider` of your own calls the generated services, and its save throws when `success`
+is false (Step 3), so the grid shows the refused save.
 
 ## Step 3 — Data sources from local metadata (the differentiator)
 

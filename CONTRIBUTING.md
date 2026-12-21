@@ -42,6 +42,10 @@ Every `skills/*/references/*.md` starts with:
 
 When the named fix ships, delete the file and shrink the skill.
 
+`frontend/references/base-controls/` is the exception: the knowledge base of the
+`@talxis/base-controls` library, kept in step with that library rather than with a txc gap, so its
+files carry no header. Its paths are relative to its own folder.
+
 ## Manifests
 
 `plugin.json` (Agent Plugins 1.0) and, for plugins that ship an MCP server, `mcp.json` are the source of truth;

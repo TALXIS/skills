@@ -14,6 +14,11 @@ values you pass, and writes a `controlDescriptions` overlay into the form — on
 `customControl` block per form factor. Unspecified parameters keep the manifest defaults.
 No per-control template is needed.
 
+The TALXIS Grid and VirtualDataset are built on `@talxis/base-controls`. What their bindings
+and scripts mean is in [base-controls/levels/client-script.md](base-controls/levels/client-script.md)
+and [base-controls/references/dataset-pcf.md](base-controls/references/dataset-pcf.md); this file
+only attaches them.
+
 ## Step 1 — Gather inputs (once)
 
 1. **Entity logical name** — e.g. `<prefix>_<entity>`
@@ -21,41 +26,43 @@ No per-control template is needed.
    persisted elsewhere): the file at
    `<ui solution>/Entities/<prefix>_<entity>/FormXml/main/{<guid>}.xml`,
    base name with braces trimmed.
-3. **Target control** — the id of the form control to overlay, e.g. `subgrid`
-   (a subgrid created by `pp-form-subgrid` keeps its binding — view and
-   `RelationshipName` are copied into the attached control, nothing patched by hand).
+3. **Target control** — the id of the form control to overlay. The Grid overlays a
+   subgrid, e.g. `subgrid` (a subgrid created by `pp-form-subgrid` keeps its binding —
+   view and `RelationshipName` are copied into the attached control, nothing patched by
+   hand). VirtualDataset overlays a text column's field instead: its records come from
+   its own `Views` binding, not from a view.
 4. **NuGet package** — the control's package id, e.g. `TALXIS.Controls.Grid.Package`.
-5. **Parameters** — from the control's manifest. For the TALXIS Grid the common ones
-   are `Columns` (JSON), `EnableGrouping`, `EnableAggregation`, `EnableOptionSetColors`,
-   and the Client API pair (Step 2).
+5. **Parameters** — from the control's manifest. Which ones a task needs, their defaults,
+   and the JSON shapes of `Columns`, `GridColumns` and `Views`: `dataset-pcf.md`, "Bindings".
 
-## Step 2 — Client API bridge (only if runtime customization is needed)
+## Step 2 — Config script (only when no binding does it)
 
-To customize the control from your own script (interceptors, cell styling, column
-renames), the PCF calls a function in a web resource once its dataset exists. Two
-pieces make that work.
+The control calls one function in a web resource on every load, through
+`Xrm.Utility.executeFunction`: it loads the web resource itself, so the form needs no
+library or onLoad handler for it. Write it in the scripts project (`form-scripts`
+reference) and export it from `src/index.ts`, so `ClientApiFunctionName` is its path from
+the bundle's global, e.g. `<Namespace>.GridApi.onDatasetControlInitialized`.
 
-**Typings in the scripts project** — typings only (`import type`); the runtime objects
-come from the PCF at call time, so nothing from these npm packages ends up in the bundle:
+Typings only, nothing ends up in the bundle; React 17 is listed so npm resolves the
+library's peers:
 
 ```
 cd <scripts project>
-npm install --save-dev @talxis/client-libraries @types/powerapps-component-framework @microsoft/microsoft-graph-types
+npm install --save-dev @talxis/base-controls react@17 react-dom@17
 ```
 
-(The versions are whatever npm resolves; keep the ones in an existing project's `package.json`,
-and commit the lock file.)
+```ts
+import type { IPcfDatasetScriptParameters, IPcfBoundDatasetConfig } from '@talxis/base-controls';
 
-**onLoad handler on the form** — the template's post-scripts add the web resource to the form's
-`<formLibraries>`, which is required: the form must load the web resource before the
-PCF can call into it:
-
-```
-txc workspace component create pp-form-event-handler --output "<ui solution>" --param "FormType=main" --param "FormId=<form-guid>" --param "EntityLogicalName=<prefix>_<entity>" --param "LibraryName=<prefix>_main" --param "FunctionName=<Namespace>.<Form>.onLoad" --param "EventType=onload"
+export const onDatasetControlInitialized = async ({ datasetControl, config, setConfig }: IPcfDatasetScriptParameters<IPcfBoundDatasetConfig>) => {
+    datasetControl.controls.observe('grid', grid => { /* hooks */ });
+    setConfig(config);
+};
 ```
 
-Export the Client API entry point (e.g. `GridApi.onDatasetControlInitialized`) from the
-scripts project's `src/index.ts` so it lands in the bundled web resource.
+VirtualDataset takes `IPcfVirtualDatasetConfig`. `setConfig` must run on every load, or
+the control stays on its skeleton; the rest of the script's rules are in
+`levels/client-script.md`, "Check before you hand it over".
 
 ## Step 3 — Attach
 
@@ -76,9 +83,11 @@ txc workspace control attach --output "<ui solution>" --entity "<prefix>_<entity
 ]
 ```
 
-Every column named in `Columns` (and any column a script rule reads) must exist in the
-subgrid's view — add missing `<cell>`/`<attribute>` entries to the SavedQuery XML first.
-Omit the two `ClientApi*` params when Step 2 was skipped.
+`Columns` says what a column is; how the grid draws it (pinning, width, alignment) goes in
+`GridColumns` (`dataset-pcf.md`, "Columns: what goes where"). A column in `Columns` that is
+not `isVirtual`, and any column a script reads, must exist in the subgrid's view — add
+missing `<cell>`/`<attribute>` entries to the SavedQuery XML first. Omit the two
+`ClientApi*` params when Step 2 was skipped.
 
 ## Step 4 — Validate
 
