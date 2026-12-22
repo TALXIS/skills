@@ -20,8 +20,8 @@ Rules:
 4. Directory name == plugin name == marketplace entry name, always.
 5. `version` is bumped only in `plugin.json` (major: skill removed/renamed; minor:
    skill added; patch: fixes).
-6. `plugins/implement/skills/frontend/references/base-controls/` documents the
-   `@talxis/base-controls` library and follows its releases, not txc; it is exempt from rule 3's
+6. `plugins/implement/skills/frontend/references/talxis-frontend/` documents the
+   `@talxis/frontend` library and follows its releases, not txc; it is exempt from rule 3's
    header. A change to it bumps the plugin like any other.
 7. Source knowledge lives in [TALXIS/alm-lab](https://github.com/TALXIS/alm-lab)
    (`.lab-scripts/` checkpoints and scaffold scripts) — extract exact `txc` commands

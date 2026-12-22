@@ -11,7 +11,7 @@ as a CLI, there is no MCP server to register.
 | `init` | starting work in a repository: the machine's tools, orient in an existing one, scaffold a new one |
 | `data-model` | creating database tables, columns, relationships, enumerations |
 | `backend` | server-side validation, automation, business rules |
-| `frontend` | screens, pages, forms, lists, navigation, UI components; UI built with `@talxis/base-controls` and the TALXIS Grid and VirtualDataset PCFs |
+| `frontend` | screens, pages, forms, lists, navigation, UI components; UI built with `@talxis/frontend` and the TALXIS Grid and VirtualDataset PCFs |
 | `security` | roles, permissions, who-can-do-what |
 | `test` | unit tests and end-to-end UI tests |
 | `deploy` | environments, deploying, release pipeline |
@@ -19,7 +19,7 @@ as a CLI, there is no MCP server to register.
 Each skill's `references/` holds detailed recipes that exist only because of a
 current `txc` gap — every file names the fix that deletes it
 (see [TOOLING-BACKLOG.md](../../TOOLING-BACKLOG.md)). The exception is
-`frontend/references/base-controls/`, the knowledge base of the `@talxis/base-controls` library.
+`frontend/references/talxis-frontend/`, the knowledge base of the `@talxis/frontend` library.
 
 ## Install
 

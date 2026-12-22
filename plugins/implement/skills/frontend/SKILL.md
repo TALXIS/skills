@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Builds the user interface of a TALXIS / Power Platform / Dataverse app — screens, pages, forms, lists, navigation, custom UI controls, client-side scripts — and UI built with @talxis/base-controls (grids, task plans with a Gantt chart, forms, maps, checklists) in a code app, React app or PCF, including setting up and scripting the TALXIS Grid and VirtualDataset PCFs and upgrading from base-controls 1.x. Use when creating or changing anything the user sees or clicks, or when code imports @talxis/base-controls or @talxis/client-libraries.
+description: Builds the user interface of a TALXIS / Power Platform / Dataverse app — screens, pages, forms, lists, navigation, custom UI controls, client-side scripts — and UI built with @talxis/frontend, formerly @talxis/base-controls (grids, task plans with a Gantt chart, forms, maps, checklists) in a code app, React app or PCF, including setting up and scripting the TALXIS Grid and VirtualDataset PCFs and upgrading from 1.x. Use when creating or changing anything the user sees or clicks, or when code imports @talxis/frontend, @talxis/base-controls or @talxis/client-libraries.
 ---
 
 # Frontend
@@ -29,10 +29,10 @@ txc docs get form-xml-reference                    # form structure guide
 | a fully custom SPA (React + Vite) | code app project template |
 | external API data in a code app | a custom connector (`backend` skill) bound with `pa` (code-apps reference) |
 | a packaged PCF control on a form | `txc workspace control attach` |
-| a list, grid, task plan, form, map or checklist in a code app, React app or PCF | `@talxis/base-controls` — [references/base-controls/index.md](references/base-controls/index.md) |
-| a custom PCF control (React) | `@talxis/base-controls` — [levels/pcf.md](references/base-controls/levels/pcf.md) |
-| set up or script the TALXIS Grid / VirtualDataset PCF | attach as a packaged PCF, then [levels/client-script.md](references/base-controls/levels/client-script.md) |
-| upgrade from base-controls 1.x | [references/migration.md](references/base-controls/references/migration.md) |
+| a list, grid, task plan, form, map or checklist in a code app, React app or PCF | `@talxis/frontend` — [references/talxis-frontend/index.md](references/talxis-frontend/index.md) |
+| a custom PCF control (React) | `@talxis/frontend` — [levels/pcf.md](references/talxis-frontend/levels/pcf.md) |
+| set up or script the TALXIS Grid / VirtualDataset PCF | attach as a packaged PCF, then [levels/client-script.md](references/talxis-frontend/levels/client-script.md) |
+| upgrade from `@talxis/base-controls` 1.x | [references/migration.md](references/talxis-frontend/references/migration.md) |
 | client-side logic on forms | script library project template + event handler types |
 | a toolbar / command-bar button | ribbon types — `--search ribbon` |
 
@@ -63,5 +63,5 @@ txc docs get form-xml-reference                    # form structure guide
   every call, or a save the server refused shows as done.
 
 Details: [references/](references/) — forms, views-subgrids, model-app,
-form-scripts, ribbon, pcf-controls, code-apps, generative-pages, and base-controls
-(the `@talxis/base-controls` library; its paths are relative to its own folder)
+form-scripts, ribbon, pcf-controls, code-apps, generative-pages, and talxis-frontend
+(the `@talxis/frontend` library; its paths are relative to its own folder)

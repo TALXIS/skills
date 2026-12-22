@@ -14,9 +14,9 @@ values you pass, and writes a `controlDescriptions` overlay into the form — on
 `customControl` block per form factor. Unspecified parameters keep the manifest defaults.
 No per-control template is needed.
 
-The TALXIS Grid and VirtualDataset are built on `@talxis/base-controls`. What their bindings
-and scripts mean is in [base-controls/levels/client-script.md](base-controls/levels/client-script.md)
-and [base-controls/references/dataset-pcf.md](base-controls/references/dataset-pcf.md); this file
+The TALXIS Grid and VirtualDataset are built on `@talxis/frontend`. What their bindings
+and scripts mean is in [talxis-frontend/levels/client-script.md](talxis-frontend/levels/client-script.md)
+and [talxis-frontend/references/dataset-pcf.md](talxis-frontend/references/dataset-pcf.md); this file
 only attaches them.
 
 ## Step 1 — Gather inputs (once)
@@ -48,11 +48,11 @@ library's peers:
 
 ```
 cd <scripts project>
-npm install --save-dev @talxis/base-controls react@17 react-dom@17
+npm install --save-dev @talxis/frontend react@17 react-dom@17
 ```
 
 ```ts
-import type { IPcfDatasetScriptParameters, IPcfBoundDatasetConfig } from '@talxis/base-controls';
+import type { IPcfDatasetScriptParameters, IPcfBoundDatasetConfig } from '@talxis/frontend';
 
 export const onDatasetControlInitialized = async ({ datasetControl, config, setConfig }: IPcfDatasetScriptParameters<IPcfBoundDatasetConfig>) => {
     datasetControl.controls.observe('grid', grid => { /* hooks */ });

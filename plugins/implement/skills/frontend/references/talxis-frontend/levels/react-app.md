@@ -19,7 +19,7 @@ A React app outside Power Apps: a single-page app, a page inside another product
 
 ## What you do not have
 
-These need `window.Xrm`, a PCF host or Dataverse. Do not use them and do not suggest them, unless the page is inside a model-driven app and its `Xrm` is set before `App` renders (the skill's "Find your level").
+These need `window.Xrm`, a PCF host or Dataverse. Do not use them and do not suggest them, unless the page is inside a model-driven app and its `Xrm` is set before `App` renders (`index.md`, "Find your level").
 
 | Not here | Instead |
 |---|---|
