@@ -36,9 +36,7 @@ registers the app as a CanvasApp root component, and packs `dist/` into the solu
 
 The template scaffolds a working starter: router, layout, a demo home page, providers.
 Replace the demo pages with the real screens once data sources exist. Lists, grids, forms and
-task plans come from `@talxis/frontend` ([talxis-frontend-level-code-app.md](talxis-frontend-level-code-app.md)):
-a `DataProvider` of your own calls the generated services, and its save throws when `success`
-is false (Step 3), so the grid shows the refused save.
+task plans come from `@talxis/frontend` ([talxis-frontend-level-code-app.md](talxis-frontend-level-code-app.md)).
 
 ## Step 3 — Data sources from local metadata (the differentiator)
 
