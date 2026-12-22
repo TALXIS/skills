@@ -80,7 +80,7 @@ the `.js` extension.
 
 A function a PCF calls (`ClientApiFunctionName` of the TALXIS Grid or VirtualDataset) is
 exported from the same library but needs no event handler: see the `pcf-controls`
-reference, and [talxis-frontend/levels/client-script.md](talxis-frontend/levels/client-script.md)
+reference, and [talxis-frontend-level-client-script.md](talxis-frontend-level-client-script.md)
 for what it may do.
 
 ## Validate

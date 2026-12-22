@@ -15,8 +15,8 @@ values you pass, and writes a `controlDescriptions` overlay into the form — on
 No per-control template is needed.
 
 The TALXIS Grid and VirtualDataset are built on `@talxis/frontend`. What their bindings
-and scripts mean is in [talxis-frontend/levels/client-script.md](talxis-frontend/levels/client-script.md)
-and [talxis-frontend/references/dataset-pcf.md](talxis-frontend/references/dataset-pcf.md); this file
+and scripts mean is in [talxis-frontend-level-client-script.md](talxis-frontend-level-client-script.md)
+and [talxis-frontend-dataset-pcf.md](talxis-frontend-dataset-pcf.md); this file
 only attaches them.
 
 ## Step 1 — Gather inputs (once)
@@ -33,7 +33,7 @@ only attaches them.
    its own `Views` binding, not from a view.
 4. **NuGet package** — the control's package id, e.g. `TALXIS.Controls.Grid.Package`.
 5. **Parameters** — from the control's manifest. Which ones a task needs, their defaults,
-   and the JSON shapes of `Columns`, `GridColumns` and `Views`: `dataset-pcf.md`, "Bindings".
+   and the JSON shapes of `Columns`, `GridColumns` and `Views`: `talxis-frontend-dataset-pcf.md`, "Bindings".
 
 ## Step 2 — Config script (only when no binding does it)
 
@@ -62,7 +62,7 @@ export const onDatasetControlInitialized = async ({ datasetControl, config, setC
 
 VirtualDataset takes `IPcfVirtualDatasetConfig`. `setConfig` must run on every load, or
 the control stays on its skeleton; the rest of the script's rules are in
-`levels/client-script.md`, "Check before you hand it over".
+`talxis-frontend-level-client-script.md`, "Check before you hand it over".
 
 ## Step 3 — Attach
 
@@ -84,7 +84,7 @@ txc workspace control attach --output "<ui solution>" --entity "<prefix>_<entity
 ```
 
 `Columns` says what a column is; how the grid draws it (pinning, width, alignment) goes in
-`GridColumns` (`dataset-pcf.md`, "Columns: what goes where"). A column in `Columns` that is
+`GridColumns` (`talxis-frontend-dataset-pcf.md`, "Columns: what goes where"). A column in `Columns` that is
 not `isVirtual`, and any column a script reads, must exist in the subgrid's view — add
 missing `<cell>`/`<attribute>` entries to the SavedQuery XML first. Omit the two
 `ClientApi*` params when Step 2 was skipped.
