@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Builds the user interface of a TALXIS / Power Platform / Dataverse app — screens, pages, forms, lists, editable tables, project plans, maps, checklists, navigation, custom UI controls, client-side scripts. Use when creating or changing anything the user sees or clicks, or when code imports @talxis/frontend, @talxis/base-controls or @talxis/client-libraries.
+description: Builds the user interface of a TALXIS / Power Platform / Dataverse app — screens, pages, forms, lists, editable tables, project plans, maps, checklists, navigation, custom UI controls, client-side scripts. Use when creating or changing anything the user sees or clicks.
 ---
 
 # Frontend
@@ -30,9 +30,9 @@ txc docs get form-xml-reference                    # form structure guide
 | external API data in a code app | a custom connector (`backend` skill) bound with `pa` (code-apps reference) |
 | a packaged PCF control on a form | `txc workspace control attach` |
 | an editable table, record form, project plan, map or checklist in a page or app written in React | `@talxis/frontend` library — [talxis-frontend](references/talxis-frontend.md) |
-| your own reusable control on a form or list (React) | PCF control on `@talxis/frontend` — [talxis-frontend-level-pcf](references/talxis-frontend-level-pcf.md) |
+| your own reusable control on a form or list (React) | a PCF control — [talxis-frontend-level-pcf](references/talxis-frontend-level-pcf.md) |
 | different columns, colours or behaviour in a packaged grid on a form | its settings or script — [talxis-frontend-level-client-script](references/talxis-frontend-level-client-script.md) |
-| code on `@talxis/base-controls` 1.x brought up to date | `@talxis/frontend` — [talxis-frontend-migration](references/talxis-frontend-migration.md) |
+| code on `@talxis/base-controls` 1.x brought up to date | [talxis-frontend-migration](references/talxis-frontend-migration.md) |
 | client-side logic on forms | script library project template + event handler types |
 | a toolbar / command-bar button | ribbon types — `--search ribbon` |
 
