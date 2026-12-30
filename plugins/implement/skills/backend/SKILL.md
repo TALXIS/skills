@@ -23,7 +23,7 @@ txc workspace component parameter list <type>      # every parameter, typed
 | a C# project for server-side logic | plugin project template (`create --help`) |
 | register the compiled logic in the platform | none to scaffold — the build of the Dataverse solution that holds registrations registers the assembly |
 | run it on a specific event (create/update/…) | a `[PluginStep]` attribute on the plugin class — the Dataverse solution's build generates the step; the plugin step type (a registration of a class on a message and stage) only for what attributes cannot express |
-| an operation that apps, flows or other programs call (Custom API) | `CustomAPI` (`--search` does not find it); its name can never change, settle it first ([references/custom-apis.md](references/custom-apis.md)) |
+| an API endpoint of your own that apps, automations or other systems call | `CustomAPI` (template `pp-api-endpoint`; `--search` does not find it, T42) — its name is final once deployed, settle it first ([references/api-endpoints.md](references/api-endpoints.md)) |
 | call an external API from an app | a custom connector project — `Connector` (`--search connector`), shipped in its own Dataverse solution ([references/custom-connectors.md](references/custom-connectors.md)) |
 
 ## Sequence
@@ -62,4 +62,4 @@ txc workspace component parameter list <type>      # every parameter, typed
 Details: [references/plugin-development.md](references/plugin-development.md) ·
 [references/plugin-registration.md](references/plugin-registration.md) ·
 [references/custom-connectors.md](references/custom-connectors.md) ·
-[references/custom-apis.md](references/custom-apis.md)
+[references/api-endpoints.md](references/api-endpoints.md)
