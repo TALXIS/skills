@@ -23,6 +23,7 @@ txc workspace component parameter list <type>      # every parameter, typed
 | a C# project for server-side logic | plugin project template (`create --help`) |
 | register the compiled logic in the platform | none to scaffold — the build of the Dataverse solution that holds registrations registers the assembly |
 | run it on a specific event (create/update/…) | a `[PluginStep]` attribute on the plugin class — the Dataverse solution's build generates the step; the plugin step type (a registration of a class on a message and stage) only for what attributes cannot express |
+| an operation of your own that apps, flows or other programs can call (a Custom API) | `CustomAPI` (`txc component type explain CustomAPI`; `--search` does not find it) — settle its name and shape first ([references/custom-apis.md](references/custom-apis.md)) |
 | call an external API from an app | a custom connector project — `Connector` (`--search connector`), shipped in its own Dataverse solution ([references/custom-connectors.md](references/custom-connectors.md)) |
 
 ## Sequence
@@ -57,7 +58,11 @@ txc workspace component parameter list <type>      # every parameter, typed
 - Code lives in the plugin project; *when and where it runs* is platform
   configuration and lives in the Dataverse solution that holds registrations (the
   logic solution in the default split).
+- A Custom API's unique name, binding and function/action cannot be changed after it is
+  created. The repository's existing convention wins; only a repository without one gets
+  the default in the `custom-apis` reference. Never rename an existing API to fit.
 
 Details: [references/plugin-development.md](references/plugin-development.md) ·
 [references/plugin-registration.md](references/plugin-registration.md) ·
-[references/custom-connectors.md](references/custom-connectors.md)
+[references/custom-connectors.md](references/custom-connectors.md) ·
+[references/custom-apis.md](references/custom-apis.md)
